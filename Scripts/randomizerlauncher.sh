@@ -3,45 +3,91 @@
 
 #Handle ini file
 INI_PATH=/media/fat/Scripts/randomizerlauncher.ini
-if [ ! -f $INI_PATH ]
+if [ ! -f "$INI_PATH" ]
 then
     randomizerlaunchersetup.sh
 fi
-if [ -f $INI_PATH ]
+if [ -f "$INI_PATH" ]
 then
-        source <(grep = $INI_PATH|tr -d '\r')
+        source <(grep "=" "$INI_PATH"|tr -d '\r')
 fi
 
+# Resolve a Python interpreter once. Prefer the bundled armhf CPython 3.12
+# (shipped to run Archipelago from source; Archipelago 0.6.x needs 3.10+ while
+# stock MiSTer only has 3.9). Fall back to the stock interpreter when it is
+# absent. Stock MiSTer guarantees python3 (3.9.x), not a bare "python". Fail
+# fast if neither is present.
+BUNDLED_PY="${RandomizerBasedir:-/media/fat/Scripts/randomizers}/python-armhf/bin/python3.12"
+if [ -x "$BUNDLED_PY" ]; then
+    PY="$BUNDLED_PY"
+else
+    PY="$(command -v python3 || command -v python || true)"
+fi
+if [ -z "$PY" ]; then
+    echo "ERROR: No Python interpreter found (need python3 or python)." >&2
+    exit 1
+fi
+
+# Anchor to the install directory so relative "cd randomizers/..." paths work
+# regardless of where the launcher was invoked from.
+cd /media/fat/Scripts 2>/dev/null || cd "$(dirname "$0")" 2>/dev/null || true
+
 shift_old_seeds(){
-        mkdir -p $BaseRandoDir/current
-        mkdir -p $BaseRandoDir/archive
-        SeedInCurrent=$(ls -1 $BaseRandoDir/current | wc -l)
+        mkdir -p "$BaseRandoDir/current"
+        mkdir -p "$BaseRandoDir/archive"
+        SeedInCurrent=$(ls -1 "$BaseRandoDir/current" | wc -l)
         if (( SeedInCurrent > 0 )); then
                 for filename in $BaseRandoDir/current/*; do
-                        mv "$filename" $BaseRandoDir/archive
+                        mv "$filename" "$BaseRandoDir/archive"
                 done
-                cd $BaseRandoDir/archive
-                ls -1tr | head -n -$KeepSeeds | xargs -d '\n' rm -f --
+                cd "$BaseRandoDir/archive"
+                ls -1tr | head -n -$KeepSeeds | while IFS= read -r f; do rm -f -- "$f"; done
                 cd /media/fat/Scripts
         fi
 }
 archipelago_generate(){
         EnvIdentifier='ap'
 	setupPythonEnv
-	python -m pip install pyyaml
+	# Pre-install the headless Archipelago dependency set into the venv: the
+	# project's requirements.txt minus kivy/cython/cymem (GUI/build-only, no
+	# armhf wheels on stock MiSTer), plus two the stock list omits:
+	#   - requests: the sm (Super Metroid) world imports it at load time.
+	#   - setuptools<81: the pokee (Pokemon Emerald) world imports pkg_resources,
+	#     which setuptools 81+ no longer ships.
+	# ModuleUpdate is patched at build time to skip auto-install
+	# (scripts/bundle-archipelago.sh), so this pre-install is the sole
+	# dependency mechanism.
+	# Compiled deps with no prebuilt armhf wheel (PyYAML, bsdiff4, and pyevermizer
+	# for soe) ship as prebuilt armhf wheels under wheels-armhf/, built natively on
+	# the armhf host (scripts/build-wheels.sh) or cross-compiled with Docker
+	# (scripts/build-wheels-docker.sh). They install from the local wheels only
+	# (--no-index), so no compiler is needed on the MiSTer and a future PyPI
+	# release cannot pull an uncompilable sdist. The remaining deps ship cp312
+	# armhf wheels or are pure-python and come from PyPI. zilliandomizer (zillion) is
+	# GitHub-only, so it is vendored (vendor/zilliandomizer) and built from source
+	# by scripts/build-vendored-wheels.sh.
+	if [ -d "$RandomizerBasedir/wheels-armhf" ]; then
+		python -m pip install --no-index --find-links "$RandomizerBasedir/wheels-armhf" PyYAML bsdiff4 pyevermizer zilliandomizer --cache-dir=/media/fat/Scripts/randomizers/taptorandomizetmp/
+		python -m pip install colorama websockets jellyfish jinja2 schema platformdirs certifi orjson typing_extensions requests "setuptools<81" --cache-dir=/media/fat/Scripts/randomizers/taptorandomizetmp/
+	else
+		python -m pip install colorama websockets PyYAML jellyfish jinja2 schema bsdiff4 platformdirs certifi orjson typing_extensions requests "setuptools<81" --cache-dir=/media/fat/Scripts/randomizers/taptorandomizetmp/
+	fi
 	python $RandomizerBasedir/yamlupdater.py
         if [[ -z ${TmpDir} ]]; then
                 echo "TmpDir variable does not exist; if TmpDir is not set, this cannot run."
                 return 1
         else
-                mkdir -p $TmpDir
-                rm -f $TmpDir/*
-                cp $BaseYamlDir/host.yaml $ArchipelagoDir/
-                $ArchipelagoDir/ArchipelagoGenerate --player_files_path $ArchipelagoPlayerDir
-                unzip $TmpDir/*.zip -d $TmpDir/
-                $ArchipelagoDir/ArchipelagoPatch $TmpDir/AP_*P1*.ap*
-                cp $TmpDir/AP*$ArchipelagoFileEnding $BaseRandoDir/current
-                rm -f $TmpDir/*
+                mkdir -p "$TmpDir"
+                rm -f "$TmpDir"/*
+                cp "$BaseYamlDir/host.yaml" "$ArchipelagoDir/"
+                # Run Generate/Patch from source with the venv interpreter (built
+                # from the bundled Python). The zip output path comes from
+                # host.yaml (yamlupdater sets it to TmpDir).
+                python "$ArchipelagoDir/Generate.py" --player_files_path "$ArchipelagoPlayerDir"
+                unzip "$TmpDir"/*.zip -d "$TmpDir/"
+                python "$ArchipelagoDir/Patch.py" "$TmpDir"/AP_*P1*.ap*
+                cp "$TmpDir"/AP*$ArchipelagoFileEnding "$BaseRandoDir/current"
+                rm -f "$TmpDir"/*
         fi
 }
 actraiser_optionstring(){
@@ -87,7 +133,7 @@ bof3vv_options(){
         if (( BOF3Masters > 0 )); then
                 bof3vvoptions="{$bof3vvoptions}m"
         fi
-        if (( BOF3Itemsc > 0 )); then
+        if (( BOF3Items > 0 )); then
                 bof3vvoptions="{$bof3vvoptions}q"
         fi
         if (( BOF3Shops > 0 )); then
@@ -99,6 +145,93 @@ bof3vv_options(){
         seed=$RANDOM
         bof3vvoptions="$bof3vvoptions $BOF3RomPath $seed"
         echo "$bof3vvoptions"
+}
+bof2_options(){
+        bof2flags=''
+        if (( BOF2Fusions > 0 )); then
+                bof2flags="${bof2flags}f"
+        fi
+        if (( BOF2Treasure > 0 )); then
+                bof2flags="${bof2flags}t"
+        fi
+        if (( BOF2Monsters > 0 )); then
+                bof2flags="${bof2flags}m"
+        fi
+        if (( BOF2MonsterNames > 0 )); then
+                bof2flags="${bof2flags}n"
+        fi
+        if (( BOF2Shops > 0 )); then
+                bof2flags="${bof2flags}p"
+        fi
+        if (( BOF2Items > 0 )); then
+                bof2flags="${bof2flags}q"
+        fi
+        if (( BOF2Stats > 0 )); then
+                bof2flags="${bof2flags}c"
+        fi
+        if (( BOF2Spells > 0 )); then
+                bof2flags="${bof2flags}s"
+        fi
+        if (( BOF2Cooking > 0 )); then
+                bof2flags="${bof2flags}w"
+        fi
+        echo "$bof2flags"
+}
+wb3_options(){
+        wb3flags=()
+        if (( WB3Entrance > 0 )); then
+                wb3flags+=(--entrance on)
+        else
+                wb3flags+=(--entrance off)
+        fi
+        if (( WB3InitEquip > 0 )); then
+                wb3flags+=(--initequip on)
+        else
+                wb3flags+=(--initequip off)
+        fi
+        if (( WB3InitHearts > 0 )); then
+                wb3flags+=(--inithearts on)
+        else
+                wb3flags+=(--inithearts off)
+        fi
+        if (( WB3MinHeart > 0 )); then
+                wb3flags+=(--minheart require)
+        else
+                wb3flags+=(--minheart none)
+        fi
+        if (( WB3Biomeka > 0 )); then
+                wb3flags+=(--biomeka easy)
+        else
+                wb3flags+=(--biomeka standard)
+        fi
+        echo "${wb3flags[*]}"
+}
+dw_options(){
+        # Assemble the Digimon World randomizer settings JSON from toggles.
+        local dig=false tech=false starter=false chest=false evo=false patch=false
+        (( DW1Digimon   > 0 )) && dig=true
+        (( DW1Techs     > 0 )) && tech=true
+        (( DW1Starters  > 0 )) && starter=true
+        (( DW1Chests    > 0 )) && chest=true
+        (( DW1Evolution > 0 )) && evo=true
+        (( DW1Patches   > 0 )) && patch=true
+        local seed="$RANDOM"
+        dwsettings=$(cat <<JSON
+{
+  "general": { "LogLevel": "casual", "InputFile": "dw.bin", "OutputFile": "dw.bin", "Seed": "$seed", "Hash": "" },
+  "digimon": { "Enabled": $dig, "MatchValue": true, "ValuableItemCutoff": 1000, "DroppedItem": true, "DropRate": true },
+  "techs": { "Enabled": $tech, "Power": true, "RandomizationMode": "random", "Cost": true, "Accuracy": true, "Effect": true, "EffectChance": true, "TypeEffectiveness": true },
+  "starter": { "Enabled": $starter, "Fresh": true, "InTraining": true, "Rookie": true, "Champion": true, "Ultimate": true, "UseWeakestTech": true, "Digimon": "Random" },
+  "recruitment": { "Enabled": true },
+  "chests": { "Enabled": $chest, "AllowEvolutionItems": true },
+  "tokomon": { "Enabled": true, "ConsumableOnly": false },
+  "techGifts": { "Enabled": true },
+  "mapItems": { "Enabled": true, "MatchValue": true, "ValuableItemCutoff": 1000, "FoodOnly": false },
+  "evolution": { "Enabled": $evo, "Requirements": true, "ObtainAllMode": false, "SpecialEvolutions": true },
+  "patches": { "Enabled": $patch }
+}
+JSON
+)
 }
 ffl2_options(){
 	    ffl2options='-'
@@ -166,7 +299,7 @@ fft_options(){
                 fftoptions="{$fftoptions}y"
         fi        
         seed=$RANDOM
-        fftoptions="$fftoptions $FFL2RomPath $seed"
+        fftoptions="$fftoptions $FFTRomPath $seed"
         echo "$fftoptions"
 }
 cotm_options(){
@@ -181,26 +314,35 @@ cotm_options(){
         echo -n -e "skipCutscenes $COTMskipCutscenes #boolean\nskipMagicItemTutorials $COTMskipMagicItemTutorials #boolean\nnerfRocWing $COTMnerfRocWing #boolean" >> options.txt
 }
 megaman_options(){
-	    mmoptions = ""
-	    if (( MegaManWeapons == 0 )); then
-			    mmoptions = "-w $mmoptions"
-		fi
-	    if (( MegaManPalette == 0 )); then
-			    mmoptions = "-p $mmoptions"
-		fi
-	    if (( MegaManWeakness > 0 )); then
-			    mmoptions = "+weakness $mmoptions"
-		fi
-	    if (( MegaManBossDamage > 0 )); then
-			    mmoptions = "+damagetoboss $mmoptions"
-		fi
-	    if (( MegaManMusic > 0 )); then
-			    mmoptions = "+music $mmoptions"
-		fi
-	    if (( MegaManRoll > 0 )); then
-			    mmoptions = "+roll $mmoptions"
-		fi
-		mmoptions = "$mmoptions -i $MegaManRomPath -o $BaseRandoDir/current/"	
+	mmoptions=""
+	if (( MegaManWeapons == 0 )); then
+		mmoptions="$mmoptions -w"
+	fi
+	if (( MegaManPalette == 0 )); then
+		mmoptions="$mmoptions -p"
+	fi
+	if (( MegaManWeakness > 0 )); then
+		mmoptions="$mmoptions +weakness"
+	fi
+	if (( MegaManBossDamage > 0 )); then
+		mmoptions="$mmoptions +damagetoboss"
+	fi
+	if (( MegaManMusic > 0 )); then
+		mmoptions="$mmoptions +music"
+	fi
+	if (( MegaManRoll > 0 )); then
+		mmoptions="$mmoptions +roll"
+	fi
+	mmoptions="$mmoptions -i $MegaManRomPath -o $BaseRandoDir/current/MMRando.nes"
+}
+megaman(){
+	    BaseRandoDir=$BaseGameDir/$BaseNesDir/$MegaManRandoDir
+	    shift_old_seeds
+	    cd randomizers/MegamanRandomizer/Randomizer/
+	    megaman_options
+	    "$PY" MMRando.py $mmoptions
+	    cd ../../..
+	    SystemForAutolaunch="NES"
 }
 build_options_flags_sj(){
         SJOptionsString=""
@@ -224,15 +366,15 @@ build_options_flags_sj(){
         if [ "$SolarJetmanSeed" -gt 0 ]; then
                 SJOptionsString="--seed $SolarJetmanSeed $SJOptionsString"
         fi
-        if [ "$SolarJetmanMode" == "normal" -o $SolarJetmanMode == "reckless" -o $SolarJetmanMode == "goldhunt" ] ; then
+        if [ "$SolarJetmanMode" == "normal" ] || [ "$SolarJetmanMode" == "reckless" ] || [ "$SolarJetmanMode" == "goldhunt" ] ; then
                 SJOptionsString="--mode $SolarJetmanMode $SJOptionsString"
         fi
         echo "$SJOptionsString"
 }
 setupPythonEnv(){
-        python -m ensurepip
+        "$PY" -m ensurepip
         if [ ! -e .venv$EnvIdentifier/bin/activate ]; then
-            python -m venv .venv$EnvIdentifier
+            "$PY" -m venv .venv$EnvIdentifier
         fi
         . .venv$EnvIdentifier/bin/activate
 }
@@ -250,7 +392,7 @@ ar(){
         rm ar.sfc
         cd ../../
         deactivate
-        SystemForAutoLaunch=SNES
+        SystemForAutolaunch=SNES
 }
 bof3vv(){
         BaseRandoDir=$BaseGameDir/$BasePSXDir/$BOF3RandoDir
@@ -263,7 +405,7 @@ bof3vv(){
         mv *.iso $BaseRandoDir/current/
         cd ../../
         deactivate
-        SystemForAutoLaunch=PSX
+        SystemForAutolaunch=PSX
 }
 ffl2(){
         BaseRandoDir=$BaseGameDir/$BaseGameboyDir/$FFL2RandoDir
@@ -276,7 +418,7 @@ ffl2(){
         mv *.gb $BaseRandoDir/current/
         cd ../../
         deactivate
-        SystemForAutoLaunch=GAMEBOY
+        SystemForAutolaunch=GAMEBOY
 }
 fft(){
         BaseRandoDir=$BaseGameDir/$BasePSXDir/$FFTRandoDir
@@ -289,7 +431,7 @@ fft(){
         mv *.iso $BaseRandoDir/current/
         cd ../../
         deactivate
-        SystemForAutoLaunch=PSX
+        SystemForAutolaunch=PSX
 }
 mg(){
 	    BaseRandoDir=$BaseGameDir/$BaseMSXDir/$MGRandoDir
@@ -297,22 +439,24 @@ mg(){
 	    EnvIdentifier="mg"
 	    cd randomizers/mg-random/
 	    cp $MGRomPath ./
-	    python server2.py
+	    "$PY" server2.py
 	    cp random.rom $BaseRandoDir/current/$RANDOM.rom
 	    rm *.rom
 	    cd ../../
-	    SystemForAutoLaunch=MSX
+	    SystemForAutolaunch=MSX
 	    
 }
 mn64(){
-		BaseRandoDir=$BaseGameDir/$BaseN64Dir/$MN64RandoDir
+	    BaseRandoDir=$BaseGameDir/$BaseN64Dir/$MN64RandoDir
 	    shift_old_seeds
 	    cd randomizers/mn64rando/
-	    export MN64_CONFIG=/media/fat/Scripts/mn64settings.yaml
-	    python randomizer.py $MN64RomPath
+	    export MN64_CONFIG=/media/fat/Scripts/randomizers/mn64rando/mn64_settings.yaml
+	    cp "$MN64RomPath" ./mn64.z64
+	    "$PY" randomizer.py mn64.z64 "" "$RANDOM"
+	    rm mn64.z64
 	    mv *.z64 $BaseRandoDir/current
 	    cd ../../
-	    SystemForAutoLaunch=N64
+	    SystemForAutolaunch=N64
 }
 landstalker(){
 		BaseRandoDir=$BaseGameDir/$BaseGenesisDir/$LandstalkerRandoDir
@@ -320,16 +464,16 @@ landstalker(){
 	    cd randomizers/randstalker/
 	    ./randstalker --inputRom=$LandstalkerRomPath --outputRom=$BaseRandoDir/current --noPause --ingametracker --preset=presets/$LandstalkerPreset
 	    cd ../../
-	    SystemForAutoLaunch=Genesis
+	    SystemForAutolaunch=Genesis
 }
 sr(){
 	    BaseRandoDir=$BaseGameDir/$BaseSnesDir/$ShadowrunRandoDir
 	    shift_old_seeds
 	    cd randomizers/shadowrun-randomizer
 	    seed=$RANDOM
-	    python shadowrun_randomizer.py -s $seed -o "$BaseRandoDir/current/$seed.sfc" "$ShadowrunRomPath"
+	    "$PY" shadowrun_randomizer.py -s $seed -o "$BaseRandoDir/current/$seed.sfc" "$ShadowrunRomPath"
 	    cd ../../
-	    SystemForAutoLaunch=SNES
+	    SystemForAutolaunch=SNES
 }
 alttp-door(){
 	    BaseRandoDir=$BaseGameDir/$BaseSnesDir/$ALTTPDRandoDir
@@ -341,7 +485,7 @@ alttp-door(){
 	    python DungeonRandomizer.py --rom "$ALTTPDRomPath" --shuffle full --outputpath $BaseRandoDir/current --suppress_spoiler
 	    deactivate
 	    cd ../../
-	    SystemForAutoLaunch=SNES
+	    SystemForAutolaunch=SNES
 }
 gs(){
 	    BaseRandoDir=$BaseGameDir/$BaseGBADir/$GSRandoDir
@@ -349,33 +493,78 @@ gs(){
 	    cd randomizers/GS-Randomizer
 	    EnvIdentifier="gs"
 	    setupPythonEnv
-	    python -m pip install hjson
-	    cp $GSRomPath ./GOLDEN_SUN_A_AGSE00.gba
-	    python randomizer.py /media/fat/Scripts/randomizers/jsons/GoldenSun.json
-	    rm GOLDEN_SUN_A_AGSE00.gba
-	    cp *.gba $BaseRandoDir/current/
+	    python -m pip install hjson --cache-dir=/media/fat/Scripts/randomizers/taptorandomizetmp/
+	    rm -f patched_*.gba patched_*.json
+	    cp "$GSRomPath" ./GOLDEN_SUN_A_AGSE00.gba
+	    sed "s/Seed: 42/Seed: $RANDOM/" /media/fat/Scripts/randomizers/jsons/GoldenSun.json > gs_seed.json
+	    python randomizer.py gs_seed.json
+	    rm GOLDEN_SUN_A_AGSE00.gba gs_seed.json
+	    cp patched_*.gba $BaseRandoDir/current/
+	    deactivate
 	    cd ../../
-	    SystemForAutoLaunch=GBA
+	    SystemForAutolaunch=GBA
 }
 ladx(){
 	    BaseRandoDir=$BaseGameDir/$BaseGameboyDir/$LADXRandoDir
 	    shift_old_seeds
 	    cd randomizers/LADXR
-	    python main.py --spoilerformat none $LADXRomPath
+	    "$PY" main.py --spoilerformat none "$LADXRomPath"
 	    mv *.gbc $BaseRandoDir/current
-	    SystemForAutoLaunch="GAMEBOY" 
+	    SystemForAutolaunch="GAMEBOY" 
 }
 solarjetman(){
         BaseRandoDir=$BaseGameDir/$BaseNesDir/$SolarJetmanRandoDir
         shift_old_seeds
         EnvIdentifier="sj"
         setupPythonEnv
-        python -m pip install sj-rando
+        python -m pip install sj-rando --cache-dir=/media/fat/Scripts/randomizers/taptorandomizetmp/
         build_options_flags_sj
         sj-rando $SJOptionsString --rompath "${SolarJetmanRom}"
         deactivate
         mv *.nes "$BaseRandoDir/current"
         SystemForAutolaunch="NES"
+}
+bof2(){
+        BaseRandoDir=$BaseGameDir/$BaseSnesDir/$BOF2RandoDir
+        shift_old_seeds
+        cd randomizers/painsong/
+        bof2_options
+        cp "$BOF2RomPath" ./bof2.sfc
+        "$PY" randomizer.py bof2.sfc "$bof2flags" "$RANDOM"
+        rm bof2.sfc
+        mv bof2.*.sfc "$BaseRandoDir/current/"
+        cd ../../
+        SystemForAutolaunch=SNES
+}
+wb3(){
+        BaseRandoDir=$BaseGameDir/$BaseGenesisDir/$WB3RandoDir
+        shift_old_seeds
+        cd randomizers/wb3rando/
+        wb3_options
+        cp "$WB3RomPath" ./wb3.md
+        # SRM's patcher has a latent list-management bug that makes a small
+        # fraction of seeds fail to produce a ROM; retry with a fresh seed so
+        # a launch almost always yields one.
+        for (( attempt = 1; attempt <= 5; attempt++ )); do
+                if "$PY" headless.py wb3.md "${wb3flags[@]}" --seed "$RANDOM" --outdir "$BaseRandoDir/current"; then
+                        break
+                fi
+        done
+        rm wb3.md
+        cd ../../
+        SystemForAutolaunch=Genesis
+}
+dw(){
+        BaseRandoDir=$BaseGameDir/$BasePSXDir/$DW1RandoDir
+        shift_old_seeds
+        cd randomizers/digimonrando/
+        dw_options
+        cp "$DW1RomPath" ./dw.bin
+        "$PY" digimon_randomize.py -settings "$dwsettings"
+        mv dw.bin "$BaseRandoDir/current/"
+        mv randomize*.log "$BaseRandoDir/current/" 2>/dev/null
+        cd ../../
+        SystemForAutolaunch=PSX
 }
 alttp-a(){
         BaseRandoDir=$BaseGameDir/$BaseSnesDir/$ALTTPRandoDir
@@ -519,7 +708,7 @@ dq3(){
         mkdir -p $RandomizerBasedir/dq3hf/dev/
         echo "$DQ3RomPath" > $RandomizerBasedir/dq3hf/dev/path.txt
         cd $RandomizerBasedir/dq3hf
-        python $RandomizerBasedir/dq3hf/randomizer.py
+        "$PY" $RandomizerBasedir/dq3hf/randomizer.py
         cp $DQ3RomPath $BaseRandoDir/current/$RANDOM.sfc
         files=($BaseRandoDir/current/*.sfc)
         $RandomizerBasedir/dq3hf/asar/asar --fix-checksum=off --no-title-check "$RandomizerBasedir/dq3hf/asar/patch.asm" "${files[0]}"
@@ -541,6 +730,23 @@ cotm(){
         cd /media/fat/Scripts
         SystemForAutolaunch="GBA"
 }
+plain_menu(){
+        local tags=("$@")
+        local n=0 i input idx
+        for ((i=0; i<${#tags[@]}; i+=2)); do
+                n=$((n+1))
+                echo "$n) ${tags[i+1]}  [${tags[i]}]"
+        done
+        printf "Select [1-%d]: " "$n"
+        read -r input || true
+        if [[ "$input" =~ ^[0-9]+$ ]] && [ "$input" -ge 1 ] && [ "$input" -le "$n" ]; then
+                idx=$(( (input-1)*2 ))
+                choice="${tags[$idx]}"
+        else
+                choice=""
+        fi
+}
+
 call_menu(){
 
         items=(solarjetman "Solar Jetman NES (akerasi)"
@@ -551,6 +757,8 @@ call_menu(){
                loz-a "The Legend of Zelda NES (Archipelago)"
                l2-a "Lufia 2 Ancient Caves SNES (Archipelago)"
                mmbn3-a "Mega Man Battle Network 3 GBA (Archipelago)"
+               oot-a "Ocarina of Time N64 (Archipelago)"
+               pokee-a "Pokemon Emerald GBA (Archipelago)"
                pokerb-a "Pokemon Red/Blue GB (Archipelago)"
                sm-a "Super Metroid SNES (Archipelago)"
                smw-a "Super Mario World SNES (Archipelago)"
@@ -563,17 +771,36 @@ call_menu(){
                cotm "Circle of the Moon (calm-palm)"
                ar "Actraiser Randomizer (Osteoclave)"
                bof3vv "Breath of Fire 3 PSX (Abyssonym)"
+               dw "Digimon World PS1 (Challener)"
+               bof2 "Breath of Fire II SNES (Painsong)"
                ffl2 "Final Fantasy Legend 2 GB (Abyssonym)"
                fft "Final Fantasy Tactics PSX (Abyssonym)"
                mg "Metal Gear MSX (Wijnen)"
                landstalker "Landstalker Genesis (Dinopony)"
+               wb3 "Wonder Boy in Monster World Genesis (dethwing)"
                sr "Shadowrun SNES (Osteoclave)"
                alttp-door "A Link To The Past Door Randomizer SNES (aerinon)"
-               ladx "Link's Awakening DX (daid)")
+               ladx "Link's Awakening DX (daid)"
+               gs "Golden Sun GBA (Valyssa)"
+               mn64 "Mystical Ninja N64 (Abyssonym, slow ~1hr)"
+               megaman "Mega Man NES (avvie)")
 
-        choice=$(dialog --title "TapToRandomize Launcher" \
-                         --menu "Select a randomizer to launch" 50 90 999 "${items[@]}" \
-                         2>&1 >/dev/tty2)
+        if [ -n "$SSH_CONNECTION" ] || [ -n "$SSH_TTY" ]; then
+                # Over SSH: draw the dialog on the SSH terminal itself.
+                if [ -t 0 ] && [ -t 1 ]; then
+                        choice=$(dialog --title "TapToRandomize Launcher" \
+                                         --menu "Select a randomizer to launch" 50 90 999 "${items[@]}")
+                else
+                        plain_menu "${items[@]}"
+                fi
+        elif [ -w /dev/tty2 ]; then
+                # Local console: original behaviour (draw on tty2).
+                choice=$(dialog --title "TapToRandomize Launcher" \
+                                 --menu "Select a randomizer to launch" 50 90 999 "${items[@]}" \
+                                 2>&1 >/dev/tty2)
+        else
+                plain_menu "${items[@]}"
+        fi
         case $choice in
                 solarjetman) solarjetman ;; 
                 alttp-a) alttp-a ;; 
@@ -583,9 +810,8 @@ call_menu(){
                 loz-a) loz-a ;;     
                 l2-a) l2-a ;;
                 mmbn3-a) mmbn3-a ;;
-#        Commented out as it doesn't currently run on MiSTer; left for future fix
-#                oot-a) oot-a ;;
-#                pokee-a) pokee-a ;;
+                oot-a) oot-a ;;
+                pokee-a) pokee-a ;;
                 pokerb-a) pokerb-a ;;    
                 smw-a) smw-a ;;
                 smz3-a) smz3-a ;;
@@ -598,14 +824,19 @@ call_menu(){
                 cotm) cotm ;;
                 ar) ar ;;
                 bof3vv) bof3vv ;;
+                bof2) bof2 ;;
                 ffl2) ffl2 ;;
                 fft) fft ;;
                 mg) mg ;;
                 landstalker) landstalker ;;
+                wb3) wb3 ;;
                 sr) sr ;;
                 alttp-door) alttp-door ;;
                 ladx) ladx ;;
-#                gs) gs ;;
+                gs) gs ;;
+                mn64) mn64 ;;
+                megaman) megaman ;;
+                dw) dw ;;
                 *) clear
                 exit 0 ;;
         esac
@@ -622,9 +853,8 @@ case $1 in
         loz-a) loz-a ;;
         l2-a) l2-a ;;
         mmbn3-a) mmbn3-a ;;
-#        Commented out as it doesn't currently run on MiSTer; left for future fix
-#        oot-a) oot-a ;;
-#        pokee-a) pokee-a ;;
+        oot-a) oot-a ;;
+        pokee-a) pokee-a ;;
         pokerb-a) pokerb-a ;;    
         smw-a) smw-a ;;
         smz3-a) smz3-a ;;
@@ -637,23 +867,25 @@ case $1 in
         cotm) cotm ;;
         ar) ar ;;
         bof3vv) bof3vv ;;
+        bof2) bof2 ;;
         ffl2) ffl2 ;;
         fft) fft ;;
         mg) mg ;;
-#commented out because, although it technically works, it takes a LITERAL hour.
-#        mn64) mn64 ;;
+        mn64) mn64 ;;
         landstalker) landstalker ;;
+        wb3) wb3 ;;
         sr) sr ;;
         alttp-door) alttp-door ;;
-#commented out because underlying randomizer doesn't function on default seed; may fix it for them.'
-#        gs) gs ;;
+        gs) gs ;;
         ladx) ladx ;;
+        megaman) megaman ;;
+        dw) dw ;;
         *) call_menu ;;
         #No valid argument entered, start up the menu if we can
 esac
 if [ "$2" == "autoload" ]; then
         autoload=1
 fi
-if [ $autoload ]; then
-        $RandomizerBasedir/mbc load_rom $SystemForAutolaunch $BaseRandoDir/current/*
+if [ -n "${autoload:-}" ]; then
+        "$RandomizerBasedir/mbc" load_rom "$SystemForAutolaunch" $BaseRandoDir/current/*
 fi

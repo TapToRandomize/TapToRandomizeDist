@@ -8,7 +8,7 @@ locate_rom(){
         for line in "${FIND_OUTPUT[@]}"
         do
                 echo "$line" | awk '{print $1'}
-                if [ $(echo "$line" | awk '{print $1}') == $rom_hash ]; then
+                if [ -z "$rom_hash" ] || [ $(echo "$line" | awk '{print $1}') == $rom_hash ]; then
                         found_rom_path=$(echo "$line" | awk '{$1=$2=""; print $0}' | sed "s/^[ \t]*//" | sed -e "s/'/'\\\\''/g; 1s/^/'/; \$s/\$/'/")
                         echo "found $found_rom_path"
                         break;
@@ -20,7 +20,7 @@ locate_rom_yaml(){
         for line in "${FIND_OUTPUT[@]}"
         do
                 echo "$line" | awk '{print $1'}
-                if [ $(echo "$line" | awk '{print $1}') == $rom_hash ]; then
+                if [ -z "$rom_hash" ] || [ $(echo "$line" | awk '{print $1}') == $rom_hash ]; then
                         found_rom_path=$(echo "$line" | awk '{$1=$2=""; print $0}' | sed "s/^[ \t]*//")
                         echo "found $found_rom_path"
                         break;
@@ -61,7 +61,7 @@ echo "BaseYamlDir=$RandomizerBasedir/yamls" >> randomizerlauncher.ini
 echo "RandomizerBasedir=/media/fat/Scripts/randomizers" >> randomizerlauncher.ini
 echo "TmpDir=$RandomizerBasedir/taptorandomizetmp" >> randomizerlauncher.ini
 echo "ArchipelagoDir=$RandomizerBasedir/archipelago-0.5.0-MiSTerFPGA" >> randomizerlauncher.ini
-echo "HostYamlPath=$RandomizerBaseDir/yamls/host.yaml" >> randomizerlauncher.ini
+echo "HostYamlPath=$RandomizerBasedir/yamls/host.yaml" >> randomizerlauncher.ini
 echo "SystemForAutolaunch=none" >> randomizerlauncher.ini
 echo "KeepSeeds=5" >> randomizerlauncher.ini
 echo "SolarJetmanRandoDir=SolarJetmanRando" >> randomizerlauncher.ini
@@ -93,10 +93,10 @@ echo "L2RandoDir=L2Rando" >> randomizerlauncher.ini
 echo "L2PlayerDir=lufia2" >> randomizerlauncher.ini
 echo "MMBN3RandoDir=MMBN3Rando" >> randomizerlauncher.ini
 echo "MMBN3PlayerDir=mmbn3" >> randomizerlauncher.ini
-echo "#PokeERandoDir=PokemonEmeraldRando" >> randomizerlauncher.ini
-echo "#PokeEPlayerDir=pokemonemerald" >> randomizerlauncher.ini
-echo "#OOTRandoDir=OOTRando" >> randomizerlauncher.ini
-echo "#OOTPlayerDir=oot" >> randomizerlauncher.ini
+echo "PokeERandoDir=PokemonEmeraldRando" >> randomizerlauncher.ini
+echo "PokeEPlayerDir=pokemonemerald" >> randomizerlauncher.ini
+echo "OOTRandoDir=OOTRando" >> randomizerlauncher.ini
+echo "OOTPlayerDir=oot" >> randomizerlauncher.ini
 echo "PokeRBRandoDir=PokeRBRando" >> randomizerlauncher.ini
 echo "PokeRBPlayerDir=pokemonrb" >> randomizerlauncher.ini
 echo "SMWRandoDir=SMWRando" >> randomizerlauncher.ini
@@ -191,14 +191,14 @@ echo "FFTUnits=1" >> randomizerlauncher.ini
 echo "FFTWeapons=1" >> randomizerlauncher.ini
 echo "FFTStatus=1" >> randomizerlauncher.ini
 rom_hash="589112002"
-rom_filename_pattern="*[Ff]inal*[Ff}antasy*[Tt]actics*.bin"
+rom_filename_pattern="*[Ff]inal*[Ff]antasy*[Tt]actics*.bin"
 rom_base_path="$BaseGameDir/$BasePSXDir/"
 locate_rom
 echo "FFTRomPath=$found_rom_path" >> randomizerlauncher.ini
 found_rom_path=""
 echo "FFTRandoDir=FFTRando" >> randomizerlauncher.ini
 rom_hash="3152808421"
-rom_filename_pattern="*[Ff]inal*[Ff}antasy*[Ll]egend*[3iI].gb"
+rom_filename_pattern="*[Ff]inal*[Ff]antasy*[Ll]egend*[3iI].gb"
 rom_base_path="$BaseGameDir/$BaseGameboyDir/"
 locate_rom
 echo "FFL2Evolutions=1" >> randomizerlauncher.ini
@@ -227,6 +227,31 @@ locate_rom
 echo "LandstalkerRomPath=$found_rom_path" >> randomizerlauncher.ini
 found_rom_path=""
 echo "LandstalkerPreset='default.json'" >> randomizerlauncher.ini
+echo "WB3Entrance=1" >> randomizerlauncher.ini
+echo "WB3InitEquip=1" >> randomizerlauncher.ini
+echo "WB3InitHearts=1" >> randomizerlauncher.ini
+echo "WB3MinHeart=1" >> randomizerlauncher.ini
+echo "WB3Biomeka=0" >> randomizerlauncher.ini
+echo "WB3RandoDir=WB3Rando" >> randomizerlauncher.ini
+rom_hash=""
+rom_filename_pattern="*[Ww]onder*[Bb]oy*[Mm]onster*[Ww]orld*"
+rom_base_path="$BaseGameDir/$BaseGenesisDir/"
+locate_rom
+echo "WB3RomPath=$found_rom_path" >> randomizerlauncher.ini
+found_rom_path=""
+echo "DW1Digimon=1" >> randomizerlauncher.ini
+echo "DW1Techs=1" >> randomizerlauncher.ini
+echo "DW1Starters=1" >> randomizerlauncher.ini
+echo "DW1Chests=1" >> randomizerlauncher.ini
+echo "DW1Evolution=1" >> randomizerlauncher.ini
+echo "DW1Patches=0" >> randomizerlauncher.ini
+echo "DW1RandoDir=DigimonRando" >> randomizerlauncher.ini
+rom_hash=""
+rom_filename_pattern="*[Dd]igimon*[Ww]orld*.bin"
+rom_base_path="$BaseGameDir/$BasePSXDir/"
+locate_rom
+echo "DW1RomPath=$found_rom_path" >> randomizerlauncher.ini
+found_rom_path=""
 rom_hash="1429148932"
 rom_filename_pattern="*[Ss]hadowrun*.s[mf]c"
 rom_base_path="$BaseGameDir/$BaseSnesDir/"
@@ -258,9 +283,39 @@ rom_hash="3153316132"
 rom_filename_pattern="*[Mm]ega*an*.nes"
 rom_base_path="$BaseGameDir/$BaseNesDir/"
 locate_rom
-echo "MegaManRompath=$found_rom_path" >> randomizerlauncher.ini
+echo "MegaManRomPath=$found_rom_path" >> randomizerlauncher.ini
 found_rom_path=""
 echo "MegaManRandoDir=MMRando" >> randomizerlauncher.ini
+echo "GSRandoDir=GoldenSunRando" >> randomizerlauncher.ini
+rom_hash=""
+rom_filename_pattern="*[Gg]olden*[Ss]un*.gba"
+rom_base_path="$BaseGameDir/$BaseGBADir/"
+locate_rom
+echo "GSRomPath=$found_rom_path" >> randomizerlauncher.ini
+found_rom_path=""
+echo "MN64RandoDir=MN64Rando" >> randomizerlauncher.ini
+rom_hash=""
+rom_filename_pattern="*[Mm]ystical*[Nn]inja*.z64"
+rom_base_path="$BaseGameDir/$BaseN64Dir/"
+locate_rom
+echo "MN64RomPath=$found_rom_path" >> randomizerlauncher.ini
+found_rom_path=""
+echo "BOF2Fusions=1" >> randomizerlauncher.ini
+echo "BOF2Treasure=1" >> randomizerlauncher.ini
+echo "BOF2Monsters=1" >> randomizerlauncher.ini
+echo "BOF2MonsterNames=1" >> randomizerlauncher.ini
+echo "BOF2Shops=1" >> randomizerlauncher.ini
+echo "BOF2Items=1" >> randomizerlauncher.ini
+echo "BOF2Stats=1" >> randomizerlauncher.ini
+echo "BOF2Spells=1" >> randomizerlauncher.ini
+echo "BOF2Cooking=1" >> randomizerlauncher.ini
+echo "BOF2RandoDir=BOF2Rando" >> randomizerlauncher.ini
+rom_hash=""
+rom_filename_pattern="*[Bb]reath*[Oo]f*[Ff]ire*.sfc"
+rom_base_path="$BaseGameDir/$BaseSnesDir/"
+locate_rom
+echo "BOF2RomPath=$found_rom_path" >> randomizerlauncher.ini
+found_rom_path=""
 echo "[basedirs]" >> randomizerlauncheryaml.ini
 echo "HostYamlPath=/media/fat/Scripts/randomizers/yamls/host.yaml" >> randomizerlauncheryaml.ini
 echo "TmpDir=/media/fat/Scripts/randomizers/taptorandomizetmp/" >> randomizerlauncheryaml.ini
@@ -486,7 +541,8 @@ echo "progression_balancing=50" >> randomizerlauncheryaml.ini
 echo "accessibility=items" >> randomizerlauncheryaml.ini
 echo "ExpandedPool=true" >> randomizerlauncheryaml.ini
 echo "TriforceLocations=vanilla" >> randomizerlauncheryaml.ini
-echo "StartingPosition=safe  start_inventory=null" >> randomizerlauncheryaml.ini
+echo "StartingPosition=safe" >> randomizerlauncheryaml.ini
+echo "start_inventory=null" >> randomizerlauncheryaml.ini
 rom_hash="2049839771"
 rom_filename_pattern="*[Ll]egend*[Oo]f*[Zz]elda*.nes"
 rom_base_path="$BaseGameDir/$BaseNesDir/"
@@ -546,6 +602,24 @@ echo "trade_quest_hinting=full" >> randomizerlauncheryaml.ini
 echo "start_inventory=null" >> randomizerlauncheryaml.ini
 rom_hash="1642717786"
 rom_filename_pattern="*[Mm]ega*[Mm]an*[Bb]attle*[Nn]etwork*[3iI]*.gba"
+rom_base_path="$BaseGameDir/$BaseGBADir/"
+locate_rom_yaml
+echo "rom_path=$found_rom_path" >> randomizerlauncheryaml.ini
+found_rom_path=""
+echo "" >> randomizerlauncheryaml.ini
+echo "[oot-a-yaml]" >> randomizerlauncheryaml.ini
+echo "YAMLFilePath=/media/fat/Scripts/randomizers/yamls/oot/MiSTerPlayerOOT.yaml" >> randomizerlauncheryaml.ini
+rom_hash=""
+rom_filename_pattern="*[Oo]carina*[Tt]ime*"
+rom_base_path="$BaseGameDir/$BaseN64Dir/"
+locate_rom_yaml
+echo "rom_path=$found_rom_path" >> randomizerlauncheryaml.ini
+found_rom_path=""
+echo "" >> randomizerlauncheryaml.ini
+echo "[pkee-a-yaml]" >> randomizerlauncheryaml.ini
+echo "YAMLFilePath=/media/fat/Scripts/randomizers/yamls/pokemonemerald/MiSTerPlayerPokemonEmerald.yaml" >> randomizerlauncheryaml.ini
+rom_hash=""
+rom_filename_pattern="*[Pp]okemon*[Ee]merald*"
 rom_base_path="$BaseGameDir/$BaseGBADir/"
 locate_rom_yaml
 echo "rom_path=$found_rom_path" >> randomizerlauncheryaml.ini
