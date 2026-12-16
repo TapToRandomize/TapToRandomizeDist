@@ -1,7 +1,7 @@
 CMakeFiles/randstalker.dir/src/apply_randomizer_options.cpp.o: \
- /home/akerasi/TapToRandomize/vendor/randstalker/src/apply_randomizer_options.cpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/src/apply_randomizer_options.cpp \
  /usr/include/stdc-predef.h \
- /home/akerasi/TapToRandomize/vendor/randstalker/src/randomizer_options.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/src/randomizer_options.hpp \
  /usr/include/c++/10/map /usr/include/c++/10/bits/stl_tree.h \
  /usr/include/c++/10/bits/stl_algobase.h \
  /usr/include/arm-linux-gnueabihf/c++/10/bits/c++config.h \
@@ -172,7 +172,7 @@ CMakeFiles/randstalker.dir/src/apply_randomizer_options.cpp.o: \
  /usr/include/arm-linux-gnueabihf/c++/10/bits/basic_file.h \
  /usr/include/arm-linux-gnueabihf/c++/10/bits/c++io.h \
  /usr/include/c++/10/bits/fstream.tcc \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/json.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/json.hpp \
  /usr/include/c++/10/algorithm /usr/include/c++/10/bits/ranges_algo.h \
  /usr/include/c++/10/bits/ranges_algobase.h /usr/include/c++/10/iterator \
  /usr/include/c++/10/bits/stream_iterator.h /usr/include/c++/10/ranges \
@@ -247,41 +247,41 @@ CMakeFiles/randstalker.dir/src/apply_randomizer_options.cpp.o: \
  /usr/include/c++/10/bits/sstream.tcc /usr/include/c++/10/codecvt \
  /usr/include/c++/10/bits/fs_dir.h /usr/include/c++/10/bits/fs_ops.h \
  /usr/include/c++/10/cstring /usr/include/string.h /usr/include/strings.h \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/constants/item_codes.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/stringtools.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/constants/item_codes.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/stringtools.hpp \
  /usr/include/c++/10/set /usr/include/c++/10/bits/stl_set.h \
  /usr/include/c++/10/bits/stl_multiset.h /usr/include/c++/10/random \
  /usr/include/c++/10/bits/random.h \
  /usr/include/arm-linux-gnueabihf/c++/10/bits/opt_random.h \
  /usr/include/c++/10/bits/random.tcc \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/json.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/argument_dictionary.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/world.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/map_connection.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/../tools/json.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/../exceptions.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/../md_tools.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/../md_tools/rom.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/../md_tools/code.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/../md_tools/types.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/../tools/flag.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/../tools/json.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/../tools/color_palette.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/../tools/color.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/../tools/byte_array.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/map_layout.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/item.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/entity_type.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/src/logic_model/world_teleport_tree.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/constants/flags.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/src/constants/rando_constants.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/constants/map_codes.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/constants/entity_type_codes.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/src/assets/game_strings.json.hxx \
- /home/akerasi/TapToRandomize/vendor/randstalker/src/logic_model/world_path.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/src/logic_model/randomizer_world.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/src/logic_model/spawn_location.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/src/logic_model/hint_source.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/src/logic_model/world_node.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/src/logic_model/item_source.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/entity.hpp
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/json.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/argument_dictionary.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/world.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/map_connection.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/../tools/json.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/../exceptions.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/../md_tools.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/../md_tools/rom.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/../md_tools/code.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/../md_tools/types.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/../tools/flag.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/../tools/json.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/../tools/color_palette.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/../tools/color.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/../tools/byte_array.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/map_layout.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/item.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/entity_type.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/src/logic_model/world_teleport_tree.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/constants/flags.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/src/constants/rando_constants.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/constants/map_codes.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/constants/entity_type_codes.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/src/assets/game_strings.json.hxx \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/src/logic_model/world_path.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/src/logic_model/randomizer_world.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/src/logic_model/spawn_location.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/src/logic_model/hint_source.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/src/logic_model/world_node.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/src/logic_model/item_source.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/model/entity.hpp

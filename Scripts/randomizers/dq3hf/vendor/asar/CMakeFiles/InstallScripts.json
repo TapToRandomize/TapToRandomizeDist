@@ -1,0 +1,9 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/akerasi/workspace/TapToRandomize/vendor/dq3hf/vendor/asar/cmake_install.cmake",
+		"/home/akerasi/workspace/TapToRandomize/vendor/dq3hf/vendor/asar/asar/cmake_install.cmake",
+		"/home/akerasi/workspace/TapToRandomize/vendor/dq3hf/vendor/asar/asar-tests/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

@@ -1,5 +1,5 @@
 landstalker_lib/CMakeFiles/landstalker_lib.dir/tools/sprite.cpp.o: \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/sprite.cpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/sprite.cpp \
  /usr/include/stdc-predef.h /usr/include/c++/10/cstdint \
  /usr/include/arm-linux-gnueabihf/c++/10/bits/c++config.h \
  /usr/include/arm-linux-gnueabihf/c++/10/bits/os_defines.h \
@@ -20,7 +20,7 @@ landstalker_lib/CMakeFiles/landstalker_lib.dir/tools/sprite.cpp.o: \
  /usr/include/arm-linux-gnueabihf/bits/wchar.h \
  /usr/include/arm-linux-gnueabihf/bits/stdint-intn.h \
  /usr/include/arm-linux-gnueabihf/bits/stdint-uintn.h \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/sprite.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/sprite.hpp \
  /usr/include/c++/10/vector /usr/include/c++/10/bits/stl_algobase.h \
  /usr/include/c++/10/bits/functexcept.h \
  /usr/include/c++/10/bits/exception_defines.h \
@@ -93,9 +93,9 @@ landstalker_lib/CMakeFiles/landstalker_lib.dir/tools/sprite.cpp.o: \
  /usr/include/c++/10/bits/functional_hash.h \
  /usr/include/c++/10/bits/range_access.h \
  /usr/include/c++/10/bits/vector.tcc \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/byte_array.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/../md_tools.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/../md_tools/rom.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/byte_array.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/../md_tools.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/../md_tools/rom.hpp \
  /usr/include/c++/10/string /usr/include/c++/10/bits/stringfwd.h \
  /usr/include/c++/10/bits/char_traits.h \
  /usr/include/c++/10/bits/postypes.h /usr/include/c++/10/cwchar \
@@ -177,11 +177,11 @@ landstalker_lib/CMakeFiles/landstalker_lib.dir/tools/sprite.cpp.o: \
  /usr/include/arm-linux-gnueabihf/c++/10/bits/basic_file.h \
  /usr/include/arm-linux-gnueabihf/c++/10/bits/c++io.h \
  /usr/include/c++/10/bits/fstream.tcc \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/../md_tools/code.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/../md_tools/types.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/color_palette.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/color.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/json.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/../md_tools/code.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/../md_tools/types.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/color_palette.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/color.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/json.hpp \
  /usr/include/c++/10/algorithm /usr/include/c++/10/bits/ranges_algo.h \
  /usr/include/c++/10/bits/ranges_algobase.h /usr/include/c++/10/iterator \
  /usr/include/c++/10/bits/stream_iterator.h /usr/include/c++/10/ranges \
@@ -254,7 +254,7 @@ landstalker_lib/CMakeFiles/landstalker_lib.dir/tools/sprite.cpp.o: \
  /usr/include/c++/10/bits/sstream.tcc /usr/include/c++/10/codecvt \
  /usr/include/c++/10/bits/fs_dir.h /usr/include/c++/10/bits/fs_ops.h \
  /usr/include/c++/10/cstring /usr/include/string.h /usr/include/strings.h \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/../exceptions.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/lodepng.h \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/lz77.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/../exceptions.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/lodepng.h \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/lz77.hpp \
  /usr/include/c++/10/iostream

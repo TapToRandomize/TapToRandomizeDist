@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/akerasi/workspace/TapToRandomize/vendor/randstalker/build/cmake_install.cmake",
+		"/home/akerasi/workspace/TapToRandomize/vendor/randstalker/build/landstalker_lib/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

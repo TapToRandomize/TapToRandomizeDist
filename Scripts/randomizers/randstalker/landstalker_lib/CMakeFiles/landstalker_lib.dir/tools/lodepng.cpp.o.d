@@ -1,7 +1,7 @@
 landstalker_lib/CMakeFiles/landstalker_lib.dir/tools/lodepng.cpp.o: \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/lodepng.cpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/lodepng.cpp \
  /usr/include/stdc-predef.h \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/lodepng.h \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/lodepng.h \
  /usr/include/string.h \
  /usr/include/arm-linux-gnueabihf/bits/libc-header-start.h \
  /usr/include/features.h /usr/include/arm-linux-gnueabihf/sys/cdefs.h \

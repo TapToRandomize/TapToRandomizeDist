@@ -1,9 +1,9 @@
 landstalker_lib/CMakeFiles/landstalker_lib.dir/io/textbanks_encoder.cpp.o: \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/io/textbanks_encoder.cpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/io/textbanks_encoder.cpp \
  /usr/include/stdc-predef.h \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/io/io.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/io/../md_tools.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/io/../md_tools/rom.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/io/io.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/io/../md_tools.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/io/../md_tools/rom.hpp \
  /usr/include/c++/10/string \
  /usr/include/arm-linux-gnueabihf/c++/10/bits/c++config.h \
  /usr/include/arm-linux-gnueabihf/c++/10/bits/os_defines.h \
@@ -177,13 +177,13 @@ landstalker_lib/CMakeFiles/landstalker_lib.dir/io/textbanks_encoder.cpp.o: \
  /usr/include/arm-linux-gnueabihf/c++/10/bits/basic_file.h \
  /usr/include/arm-linux-gnueabihf/c++/10/bits/c++io.h \
  /usr/include/c++/10/bits/fstream.tcc \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/io/../md_tools/code.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/io/../md_tools/types.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/io/../tools/bitstream_writer.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/io/../tools/../exceptions.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/io/../tools/byte_array.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/io/../constants/symbols.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/io/../tools/huffman_tree.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/io/../md_tools/code.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/io/../md_tools/types.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/io/../tools/bitstream_writer.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/io/../tools/../exceptions.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/io/../tools/byte_array.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/io/../constants/symbols.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/io/../tools/huffman_tree.hpp \
  /usr/include/c++/10/algorithm /usr/include/c++/10/bits/ranges_algo.h \
  /usr/include/c++/10/bits/ranges_algobase.h /usr/include/c++/10/iterator \
  /usr/include/c++/10/bits/stream_iterator.h /usr/include/c++/10/ranges \
@@ -194,8 +194,8 @@ landstalker_lib/CMakeFiles/landstalker_lib.dir/io/textbanks_encoder.cpp.o: \
  /usr/include/c++/10/bits/hashtable_policy.h \
  /usr/include/c++/10/bits/unordered_map.h \
  /usr/include/c++/10/pstl/execution_defs.h \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/io/../tools/huffman_tree_node.hpp \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/io/../tools/bitstream_reader.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/io/../tools/huffman_tree_node.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/io/../tools/bitstream_reader.hpp \
  /usr/include/c++/10/iostream /usr/include/c++/10/cmath \
  /usr/include/math.h /usr/include/arm-linux-gnueabihf/bits/math-vector.h \
  /usr/include/arm-linux-gnueabihf/bits/libm-simd-decl-stubs.h \

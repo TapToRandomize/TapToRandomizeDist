@@ -1,7 +1,7 @@
 landstalker_lib/CMakeFiles/landstalker_lib.dir/tools/bitstream_reader.cpp.o: \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/bitstream_reader.cpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/bitstream_reader.cpp \
  /usr/include/stdc-predef.h \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/bitstream_reader.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/bitstream_reader.hpp \
  /usr/include/c++/10/vector /usr/include/c++/10/bits/stl_algobase.h \
  /usr/include/arm-linux-gnueabihf/c++/10/bits/c++config.h \
  /usr/include/arm-linux-gnueabihf/c++/10/bits/os_defines.h \
@@ -102,7 +102,7 @@ landstalker_lib/CMakeFiles/landstalker_lib.dir/tools/bitstream_reader.cpp.o: \
  /usr/include/c++/10/bits/invoke.h \
  /usr/include/c++/10/bits/stl_multimap.h \
  /usr/include/c++/10/bits/erase_if.h \
- /home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/../exceptions.hpp \
+ /home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/tools/../exceptions.hpp \
  /usr/include/c++/10/string /usr/include/c++/10/bits/stringfwd.h \
  /usr/include/c++/10/bits/char_traits.h \
  /usr/include/c++/10/bits/postypes.h /usr/include/c++/10/cwchar \

@@ -1,6 +1,6 @@
 file(REMOVE_RECURSE
-  "/home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/assets/entity_type_names.json.hxx"
-  "/home/akerasi/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/assets/fixed_hud_tilemap.bin.hxx"
+  "/home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/assets/entity_type_names.json.hxx"
+  "/home/akerasi/workspace/TapToRandomize/vendor/randstalker/extlibs/landstalker_lib/landstalker-lib/assets/fixed_hud_tilemap.bin.hxx"
   "CMakeFiles/landstalker_lib.dir/io/blocksets_decoder.cpp.o"
   "CMakeFiles/landstalker_lib.dir/io/blocksets_decoder.cpp.o.d"
   "CMakeFiles/landstalker_lib.dir/io/blocksets_encoder.cpp.o"
