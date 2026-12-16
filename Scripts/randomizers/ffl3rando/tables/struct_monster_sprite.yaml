@@ -1,0 +1,15 @@
+#! 2c301-2c3c4
+#! sprite:image,meta_index
+main_data:
+  start: 0
+  data_type: "regular_list"
+  item_size: 1
+  subformat:
+    sprite:
+      data_type: "mask_struct"
+      masks:
+        image:
+          mask: "07"
+        meta_index:
+          mask: "f8"
+  finish: "!eof"

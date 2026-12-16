@@ -1,0 +1,23 @@
+#! 2c3cc-2c3e3
+#! meta:width,height,xlarge,always_set,never_set,unknown
+main_data:
+  start: 0
+  data_type: "regular_list"
+  item_size: 1
+  subformat:
+    meta:
+      data_type: "mask_struct"
+      masks:
+        width:
+          mask: "01"
+        height:
+          mask: "02"
+        xlarge:
+          mask: "04"
+        always_set:
+          mask: "c0"
+        never_set:
+          mask: "08"
+        unknown:
+          mask: "30"
+  finish: "!eof"

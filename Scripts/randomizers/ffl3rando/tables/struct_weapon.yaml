@@ -1,0 +1,40 @@
+#! 255c4-257bc
+#! weapon:element,status,power,action,animation,sound,use_spell,boost_attack,boost_defense,boost_agility,boost_magic,cyborg_bonus,unknown
+main_data:
+  start: 0
+  data_type: "regular_list"
+  item_size: 7
+  subformat:
+    weapon:
+      data_type: "mask_struct"
+      masks:
+        element:
+          mask: "f0 00 00 00 00 00 00"
+        status:
+          mask: "0f 00 00 00 00 00 00"
+        power:
+          mask: "00 ff 00 00 00 00 00"
+        action:
+          mask: "00 00 3f 00 00 00 00"
+        animation:
+          mask: "00 00 00 ff 00 00 00"
+        sound:
+          mask: "00 00 00 00 ff 00 00"
+        use_spell:
+          mask: "00 00 00 00 00 ff 00"
+        boost_attack:
+          mask: "00 00 00 00 00 00 80"
+        boost_defense:
+          mask: "00 00 00 00 00 00 40"
+        boost_agility:
+          mask: "00 00 00 00 00 00 20"
+        boost_magic:
+          mask: "00 00 00 00 00 00 10"
+        cyborg_bonus:
+          mask: "00 00 00 00 00 00 0f"
+        unknown:
+          mask: "00 00 c0 00 00 00 00"
+          collapse:  false
+          data_type: "str"
+          byteorder: "big"
+  finish: "!eof"

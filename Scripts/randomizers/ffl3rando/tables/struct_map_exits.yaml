@@ -1,0 +1,36 @@
+#! 1a308-1aba4
+#! exits = main.exits
+byteorder: "little"
+main_pointers:
+  start: 0
+  data_type: "pointers"
+  pointer_order: "sorted"
+  pointer_length: 2
+  relative_to: -0x6308
+  finish: "@main_data"
+main_data:
+  start: "@@main_pointers"
+  data_type: "pointed_list"
+  linked_pointers: "main_pointers"
+  subformat:
+    byteorder: "little"
+    exits:
+      start: 0
+      data_type: "regular_list"
+      item_size: 4
+      subformat:
+        data_type: "mask_struct"
+        masks:
+          source_y_region:
+            mask: "f0 00 00 00"
+          source_x_region:
+            mask: "0f 00 00 00"
+          destination_map_index:
+            mask: "00 ff 00 00"
+          destination_y:
+            mask: "00 00 ff 00"
+          facing:
+            mask: "00 00 00 c0"
+          destination_x:
+            mask: "00 00 00 3f"
+  finish: "!eof"

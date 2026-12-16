@@ -1,0 +1,26 @@
+#! 1ac58-1bf69
+#! objects = main.objects
+byteorder: "little"
+main_pointers:
+  start: 0
+  data_type: "pointers"
+  pointer_order: "sorted"
+  pointer_length: 2
+  relative_to: -0x6c58
+  finish: "@main_data"
+main_data:
+  start: "@@main_pointers"
+  data_type: "pointed_list"
+  linked_pointers: "main_pointers"
+  subformat:
+    byteorder: "little"
+    objects:
+      start: 0
+      data_type: "regular_list"
+      item_size: 6
+    terminator:
+      data_type: "blob"
+      total_length: 1
+      value: 0xff
+      finish: "!eof"
+  finish: "!eof"

@@ -1,0 +1,33 @@
+VanillaObject               empty.txt               0       1
+MagicCraftObject        struct_magic_craft.txt      77e4    16
+EquipmentCraftObject    struct_equipment_craft.yaml
+ShopObject              struct_shop.txt             780c    54
+PriceObject             struct_price.txt            7e4f    251
+ChestContentsObject     struct_chest_contents.txt   f629    129
+FormationChanceObject   struct_formation_chance.txt f6bc    6
+FormationPackObject     struct_formation_pack.yaml
+MapExitsObject          struct_map_exits.yaml
+MapObjectsObject        struct_map_objects.yaml
+#CharacterObject         struct_character.txt        1fa88   10
+WeaponObject            struct_weapon.yaml
+ArmorObject             struct_armor.yaml
+TalentNameObject        struct_name.txt             267f7   141
+MonsterSpriteObject     struct_monster_sprite.yaml
+MonsterSpriteMetaObject struct_monster_sprite_meta.yaml
+MonsterObject           struct_monster.yaml
+MonsterDropObject       struct_monster_drop.yaml
+MonsterTalentsObject    struct_monster_talents.txt  2d33d   195
+FormationObject         struct_formation.yaml
+TransMonsterObject      struct_trans4mation.txt     2feb3   16
+TransBeastObject        struct_trans4mation.txt     2fef3   16
+TransCyborgObject       struct_trans2mation.txt     2ff33   16
+TransRobotObject        struct_trans2mation.txt     2ff53   16
+ElementMatrixObject     struct_element.txt          320ac   16
+SpellNameObject         struct_spell_name.txt       3ad9b   48
+ItemNameObject          struct_name.txt             3aebb   203
+MonsterNameObject       struct_name.txt             3b533   195
+$copyright_text             27227
+$copyright_length           11
+$license_text               27239
+$license_length             14
+.patch                      patch_sellable_stones.txt

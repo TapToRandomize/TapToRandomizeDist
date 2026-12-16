@@ -1,0 +1,17 @@
+#! 77f4-7804
+#! equipment:item_index,light,dark
+main_data:
+  start: 0
+  data_type: "regular_list"
+  item_size: 2
+  subformat:
+    equipment:
+      data_type: "mask_struct"
+      masks:
+        item_index:
+          mask: "ff 00"
+        light:
+          mask: "00 f0"
+        dark:
+          mask: "00 0f"
+  finish: "!eof"

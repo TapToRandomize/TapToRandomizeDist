@@ -1,0 +1,2 @@
+earth_water,1
+fire_air,1

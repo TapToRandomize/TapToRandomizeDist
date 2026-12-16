@@ -1,0 +1,33 @@
+# Python
+*pycache*
+*.pyc
+
+# ROM files (both cases for cross-platform safety)
+*.GBA
+*.gba
+
+# Save files
+*.sav
+
+# Dev diagnostic scripts and test configs (underscore-prefixed)
+_*.py
+_*.yaml
+
+# Test outputs and configs (root-level only)
+/test_*
+!/tests/
+
+# Misc output
+Fire_Emblem_8_randomized.txt
+_portrait_config.yaml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE / editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~

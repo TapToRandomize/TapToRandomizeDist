@@ -1,0 +1,21 @@
+#! 2c70d-2ca19
+#! spoils:element,level,xp,gp,drop_index
+main_data:
+  start: 0
+  data_type: "regular_list"
+  item_size: 4
+  subformat:
+    spoils:
+      data_type: "mask_struct"
+      masks:
+        element:
+          mask: "c0 00 00 00"
+        level:
+          mask: "3f 00 00 00"
+        xp:
+          mask: "00 ff 00 00"
+        gp:
+          mask: "00 00 ff 00"
+        drop_index:
+          mask: "00 00 00 ff"
+  finish: "!eof"

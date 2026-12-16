@@ -1,0 +1,2 @@
+name_str,6,str
+unknown,90,str

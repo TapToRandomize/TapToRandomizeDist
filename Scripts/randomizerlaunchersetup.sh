@@ -131,6 +131,14 @@ echo "CVCOTMRandoDir=CVCOTMRando" >> randomizerlauncher.ini
 echo "CVCOTMPlayerDir=cvcotm" >> randomizerlauncher.ini
 echo "SML2RandoDir=SML2Rando" >> randomizerlauncher.ini
 echo "SML2PlayerDir=marioland2" >> randomizerlauncher.ini
+echo "MLSSRandoDir=MLSSRando" >> randomizerlauncher.ini
+echo "MLSSPlayerDir=mlss" >> randomizerlauncher.ini
+echo "GLRandoDir=GLRando" >> randomizerlauncher.ini
+echo "GLPlayerDir=gl" >> randomizerlauncher.ini
+echo "BombermanHeroRandoDir=BombermanHeroRando" >> randomizerlauncher.ini
+echo "BombermanHeroPlayerDir=bombermanhero" >> randomizerlauncher.ini
+echo "PokemonCrystalRandoDir=PokemonCrystalRando" >> randomizerlauncher.ini
+echo "PokemonCrystalPlayerDir=pokemoncrystal" >> randomizerlauncher.ini
 echo "COTMRandoDir=COTMRando" >> randomizerlauncher.ini
 rom_hash="272442857"
 rom_filename_pattern="*[Cc]ircle*[Oo]f*[Tt]he*[Mm]oon*.gba"
@@ -208,7 +216,7 @@ echo "FFTRomPath=$found_rom_path" >> randomizerlauncher.ini
 found_rom_path=""
 echo "FFTRandoDir=FFTRando" >> randomizerlauncher.ini
 rom_hash="3152808421"
-rom_filename_pattern="*[Ff]inal*[Ff]antasy*[Ll]egend*[3iI].gb"
+rom_filename_pattern="*[Ff]inal*[Ff]antasy*[Ll]egend*[3iI]*.gb"
 rom_base_path="$BaseGameDir/$BaseGameboyDir/"
 locate_rom
 echo "FFL2Evolutions=1" >> randomizerlauncher.ini
@@ -222,6 +230,42 @@ echo "FFL2Treasure=1" >> randomizerlauncher.ini
 echo "FFL2RomPath=$found_rom_path" >> randomizerlauncher.ini
 found_rom_path=""
 echo "FFL2RandoDir=FFL2Rando" >> randomizerlauncher.ini
+echo "TWCharacters=1" >> randomizerlauncher.ini
+echo "TWItems=1" >> randomizerlauncher.ini
+echo "TWSpells=1" >> randomizerlauncher.ini
+echo "TWMonsters=1" >> randomizerlauncher.ini
+echo "TWMonsterMovements=1" >> randomizerlauncher.ini
+echo "TWCapsuleMonsters=1" >> randomizerlauncher.ini
+echo "TWShops=1" >> randomizerlauncher.ini
+echo "TWTreasure=1" >> randomizerlauncher.ini
+echo "TWVanilla=0" >> randomizerlauncher.ini
+echo "TWOpenWorld=0" >> randomizerlauncher.ini
+echo "TWRandoDir=TWRando" >> randomizerlauncher.ini
+rom_hash=""
+rom_filename_pattern="*[Ll]ufia*[2iI]*.sfc"
+rom_base_path="$BaseGameDir/$BaseSnesDir/"
+locate_rom
+echo "TWRomPath=$found_rom_path" >> randomizerlauncher.ini
+found_rom_path=""
+echo "FFL3Enemies=1" >> randomizerlauncher.ini
+echo "FFL3Treasure=1" >> randomizerlauncher.ini
+echo "FFL3Drops=1" >> randomizerlauncher.ini
+echo "FFL3Stats=1" >> randomizerlauncher.ini
+echo "FFL3Formations=1" >> randomizerlauncher.ini
+echo "FFL3Equipment=1" >> randomizerlauncher.ini
+echo "FFL3Shops=1" >> randomizerlauncher.ini
+echo "FFL3Transformations=1" >> randomizerlauncher.ini
+echo "FFL3RandoDir=FFL3Rando" >> randomizerlauncher.ini
+rom_hash=""
+rom_filename_pattern="*[Ff]inal*[Ff]antasy*[Ll]egend*[Ii][Ii][Ii]*.gb"
+rom_base_path="$BaseGameDir/$BaseGameboyDir/"
+locate_rom
+if [ -z "$found_rom_path" ]; then
+        rom_filename_pattern="*[Ff]inal*[Ff]antasy*[Ll]egend*[3]*.gb"
+        locate_rom
+fi
+echo "FFL3RomPath=$found_rom_path" >> randomizerlauncher.ini
+found_rom_path=""
 rom_hash="1985066866"
 rom_filename_pattern="*[Mm]etal*[Gg]ear*"
 rom_base_path="$BaseGameDir/$BaseMSXDir/"
@@ -325,6 +369,20 @@ rom_filename_pattern="*[Bb]reath*[Oo]f*[Ff]ire*.sfc"
 rom_base_path="$BaseGameDir/$BaseSnesDir/"
 locate_rom
 echo "BOF2RomPath=$found_rom_path" >> randomizerlauncher.ini
+found_rom_path=""
+echo "SacredRandoDir=SacredRando" >> randomizerlauncher.ini
+rom_hash="3730442826"
+rom_filename_pattern="*[Ff]ire*[Ee]mblem*[Ss]acred*[Ss]tones*.gba"
+rom_base_path="$BaseGameDir/$BaseGBADir/"
+locate_rom
+echo "SacredRomPath=$found_rom_path" >> randomizerlauncher.ini
+found_rom_path=""
+echo "AlundraRandoDir=AlundraRando" >> randomizerlauncher.ini
+rom_hash=""
+rom_filename_pattern="*[Aa]lundra*.chd"
+rom_base_path="$BaseGameDir/$BasePSXDir/"
+locate_rom
+echo "AlundraChdPath=$found_rom_path" >> randomizerlauncher.ini
 found_rom_path=""
 echo "[basedirs]" >> randomizerlauncheryaml.ini
 echo "HostYamlPath=/media/fat/Scripts/randomizers/yamls/host.yaml" >> randomizerlauncheryaml.ini
@@ -1074,6 +1132,50 @@ echo "progression_balancing=50" >> randomizerlauncheryaml.ini
 echo "accessibility=items" >> randomizerlauncheryaml.ini
 rom_hash=""
 rom_filename_pattern="*[Ss]uper*[Mm]ario*[Ll]and*2*.gb"
+rom_base_path="$BaseGameDir/$BaseGameboyDir/"
+locate_rom_yaml
+echo "rom_path=$found_rom_path" >> randomizerlauncheryaml.ini
+found_rom_path=""
+echo "" >> randomizerlauncheryaml.ini
+echo "[mlss-a-yaml]" >> randomizerlauncheryaml.ini
+echo "YAMLFilePath=/media/fat/Scripts/randomizers/yamls/mlss/MiSTerPlayerMLSS.yaml" >> randomizerlauncheryaml.ini
+echo "progression_balancing=50" >> randomizerlauncheryaml.ini
+echo "accessibility=items" >> randomizerlauncheryaml.ini
+rom_hash=""
+rom_filename_pattern="*[Mm]ario*[Ll]uigi*[Ss]uper*[Ss]tar*[Ss]aga*.gba"
+rom_base_path="$BaseGameDir/$BaseGBADir/"
+locate_rom_yaml
+echo "rom_path=$found_rom_path" >> randomizerlauncheryaml.ini
+found_rom_path=""
+echo "" >> randomizerlauncheryaml.ini
+echo "[gl-a-yaml]" >> randomizerlauncheryaml.ini
+echo "YAMLFilePath=/media/fat/Scripts/randomizers/yamls/gl/MiSTerPlayerGL.yaml" >> randomizerlauncheryaml.ini
+echo "progression_balancing=50" >> randomizerlauncheryaml.ini
+echo "accessibility=items" >> randomizerlauncheryaml.ini
+rom_hash=""
+rom_filename_pattern="*[Gg]auntlet*[Ll]egends*.z64"
+rom_base_path="$BaseGameDir/$BaseN64Dir/"
+locate_rom_yaml
+echo "rom_path=$found_rom_path" >> randomizerlauncheryaml.ini
+found_rom_path=""
+echo "" >> randomizerlauncheryaml.ini
+echo "[bombermanhero-a-yaml]" >> randomizerlauncheryaml.ini
+echo "YAMLFilePath=/media/fat/Scripts/randomizers/yamls/bombermanhero/MiSTerPlayerBombermanHero.yaml" >> randomizerlauncheryaml.ini
+echo "progression_balancing=50" >> randomizerlauncheryaml.ini
+echo "accessibility=items" >> randomizerlauncheryaml.ini
+rom_hash=""
+rom_filename_pattern="*[Bb]omberman*[Hh]ero*"
+rom_base_path="$BaseGameDir/$BaseN64Dir/"
+locate_rom_yaml
+echo "rom_path=$found_rom_path" >> randomizerlauncheryaml.ini
+found_rom_path=""
+echo "" >> randomizerlauncheryaml.ini
+echo "[pokemoncrystal-a-yaml]" >> randomizerlauncheryaml.ini
+echo "YAMLFilePath=/media/fat/Scripts/randomizers/yamls/pokemoncrystal/MiSTerPlayerPokemonCrystal.yaml" >> randomizerlauncheryaml.ini
+echo "progression_balancing=50" >> randomizerlauncheryaml.ini
+echo "accessibility=items" >> randomizerlauncheryaml.ini
+rom_hash=""
+rom_filename_pattern="*[Pp]okemon*[Cc]rystal*.gbc"
 rom_base_path="$BaseGameDir/$BaseGameboyDir/"
 locate_rom_yaml
 echo "rom_path=$found_rom_path" >> randomizerlauncheryaml.ini

@@ -1,0 +1,34 @@
+#! 2ca19-2d33d
+#! monster:genus,hp,mp,attack,defense,magic,agility,evade,mdefense,mevade,unknown
+main_data:
+  start: 0
+  data_type: "regular_list"
+  item_size: 12
+  subformat:
+    monster:
+      data_type: "mask_struct"
+      masks:
+        genus:
+          mask: "ff 00 00 00 00 00 00 00 00 00 00 00"
+        hp:
+          mask: "00 ff 0f 00 00 00 00 00 00 00 00 00"
+        mp:
+          mask: "00 00 00 ff 0f 00 00 00 00 00 00 00"
+        attack:
+          mask: "00 00 00 00 00 ff 00 00 00 00 00 00"
+        defense:
+          mask: "00 00 00 00 00 00 ff 00 00 00 00 00"
+        magic:
+          mask: "00 00 00 00 00 00 00 ff 00 00 00 00"
+        agility:
+          mask: "00 00 00 00 00 00 00 00 ff 00 00 00"
+        evade:
+          mask: "00 00 00 00 00 00 00 00 00 ff 00 00"
+        mdefense:
+          mask: "00 00 00 00 00 00 00 00 00 00 ff 00"
+        mevade:
+          mask: "00 00 00 00 00 00 00 00 00 00 00 ff"
+        unknown:
+          mask: "00 00 f0 00 f0 00 00 00 00 00 00 00"
+          byteorder: "big"
+  finish: "!eof"

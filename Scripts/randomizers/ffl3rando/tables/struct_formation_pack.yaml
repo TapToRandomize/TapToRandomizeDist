@@ -1,0 +1,18 @@
+#! f6c2-f8d6
+#! formation_items = main.formations
+main_data:
+  start: 0
+  data_type: "regular_list"
+  item_size: 7
+  subformat:
+    formations:
+      data_type: "regular_list"
+      item_size: 1
+      subformat:
+        data_type: "mask_struct"
+        masks:
+          formation_index:
+            mask: "7f"
+          unknown:
+            mask: "80"
+  finish: "!eof"

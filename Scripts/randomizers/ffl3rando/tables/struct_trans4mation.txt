@@ -1,0 +1,4 @@
+earth,1
+water,1
+fire,1
+air,1

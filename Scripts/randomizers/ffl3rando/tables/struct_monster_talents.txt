@@ -1,0 +1,2 @@
+talent_or_spell_bits,1
+talent_indexes,8,list
